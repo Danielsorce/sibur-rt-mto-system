@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИС МТО и Закупки — ПАО «СИБУР-РТ»</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="brand">
+            <span class="brand-title">СИБУР-РТ | ИС МТО</span>
+            <span class="brand-subtitle">Планирование МТО и операционное управление закупками</span>
+        </div>
+        <nav class="main-nav" aria-label="Главное меню">
+            <ul>
+                <li><a href="index.html" class="active">Планирование МТО</a></li>
+                <li><a href="pages/requests.html">Реестр заказов</a></li>
+                <li><a href="pages/create-request.html">Создать заказ</a></li>
+                <li><a href="pages/suppliers.html">Поставщики</a></li>
+                <li><a href="pages/login.html">Вход</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="page-header">
+        <h1 class="page-title">Сводный план МТО и складские остатки</h1>
+        <a href="pages/create-request.html" class="btn">+ Сформировать заказ</a>
+    </div>
+
+    <section class="kpi-grid" aria-label="Ключевые показатели">
+        <article class="card">
+            <div class="kpi-title">Заполненность складов (КОС / НКНХ)</div>
+            <div class="kpi-value" id="kpi-fill">—</div>
+        </article>
+        <article class="card">
+            <div class="kpi-title">Сформировано заказов в плане</div>
+            <div class="kpi-value" id="kpi-orders">—</div>
+        </article>
+        <article class="card">
+            <div class="kpi-title">Минимальный TCO (Монте-Карло)</div>
+            <div class="kpi-value" id="kpi-tco">—</div>
+        </article>
+        <article class="card">
+            <div class="kpi-title">Позиций с риском дефицита (&gt;5%)</div>
+            <div class="kpi-value" id="kpi-risks" style="color: #EF4444;">—</div>
+        </article>
+    </section>
+
+    <section class="card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 1rem;">Состояние запасов на складах производственных площадок</h2>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Код МТР</th>
+                    <th>Наименование номенклатуры</th>
+                    <th>Предприятие</th>
+                    <th>Остаток / Лимит склада</th>
+                    <th>Макс. риск дефицита</th>
+                    <th>Статус</th>
+                </tr>
+                </thead>
+                <tbody id="warehouse-tbody">
+                <tr>
+                    <td colspan="6" style="text-align: center; color: #64748B;">Загрузка данных из MySQL...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 ПАО «СИБУР-РТ». Курсовой проект: Информационная система автоматизации МТО и управления закупками.</p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

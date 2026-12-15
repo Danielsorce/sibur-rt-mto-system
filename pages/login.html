@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация — ИС МТО ПАО «СИБУР-РТ»</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="brand">
+            <span class="brand-title">СИБУР-РТ | ИС МТО</span>
+            <span class="brand-subtitle">Планирование МТО и операционное управление закупками</span>
+        </div>
+        <nav class="main-nav" aria-label="Главное меню">
+            <ul>
+                <li><a href="login.html" class="active">Авторизация</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="main-content" style="max-width: 560px;">
+    <section class="card" style="margin-bottom: 1.5rem;">
+        <h1 class="page-title" style="margin-bottom: 1rem;">Вход в информационную систему</h1>
+        <form id="login-form" class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="form-group">
+                <label for="login-username">Логин *</label>
+                <input type="text" id="login-username" name="login" placeholder="admin" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Пароль *</label>
+                <input type="password" id="login-password" name="password" placeholder="••••••" required>
+            </div>
+            <button type="submit" class="btn" id="login-submit-btn">Войти в систему</button>
+        </form>
+        <p class="form-hint" style="margin-top: 0.75rem;">Учётная запись администратора по умолчанию: <strong>admin</strong> / <strong>Admin123!</strong></p>
+    </section>
+
+    <section class="card">
+        <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Регистрация нового сотрудника</h2>
+        <form id="register-form" class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="form-group">
+                <label for="reg-fullname">ФИО сотрудника *</label>
+                <input type="text" id="reg-fullname" name="full_name" minlength="3" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-login">Логин *</label>
+                <input type="text" id="reg-login" name="login" minlength="3" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Пароль (от 6 символов) *</label>
+                <input type="password" id="reg-password" name="password" minlength="6" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-role">Роль в системе *</label>
+                <select id="reg-role" name="role">
+                    <option value="user">Специалист МТО (Пользователь)</option>
+                    <option value="admin">Руководитель отдела (Администратор)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-outline">Зарегистрироваться</button>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 ПАО «СИБУР-РТ». Курсовой проект: Информационная система автоматизации МТО и управления закупками.</p>
+</footer>
+
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

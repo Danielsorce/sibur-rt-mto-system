@@ -1,0 +1,404 @@
+/* Стили ИС МТО ПАО «СИБУР-РТ» */
+
+:root {
+    --sibur-teal: #007A78;
+    --sibur-teal-dark: #005B59;
+    --sibur-accent: #00A896;
+    --bg-page: #F4F6F8;
+    --bg-card: #FFFFFF;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --status-ok: #10B981;
+    --status-warn: #F59E0B;
+    --status-danger: #EF4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Семантический Header и Nav */
+.site-header {
+    background-color: var(--sibur-teal);
+    color: #FFFFFF;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.brand-subtitle {
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: var(--sibur-teal-dark);
+}
+
+/* Основной контейнер Main */
+.main-content {
+    flex: 1;
+    max-width: 1280px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    background-color: var(--sibur-teal);
+    color: #FFFFFF;
+    padding: 0.65rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--sibur-teal-dark);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--sibur-teal);
+    border: 1px solid var(--sibur-teal);
+}
+
+.btn-outline:hover {
+    background-color: var(--sibur-teal);
+    color: #FFFFFF;
+}
+
+/* Карточки и KPI сетка (CSS Grid) */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.kpi-title {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--sibur-teal);
+}
+
+.kpi-trend {
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    color: var(--status-ok);
+}
+
+/* Таблицы */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    background-color: #F8FAFC;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.data-table tr:hover {
+    background-color: #F8FAFC;
+}
+
+/* Бейджи статусов */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-ok { background-color: #D1FAE5; color: #065F46; }
+.badge-warn { background-color: #FEF3C7; color: #92400E; }
+.badge-danger { background-color: #FEE2E2; color: #991B1B; }
+
+/* Формы и валидация */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: #FFFFFF;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--sibur-teal);
+    box-shadow: 0 0 0 3px rgba(0, 122, 120, 0.15);
+}
+
+/* Визуальная подсказка HTML5-валидации */
+input:invalid:not(:placeholder-shown),
+select:invalid:not(:placeholder-shown) {
+    border-color: var(--status-danger);
+}
+
+input:valid:not(:placeholder-shown) {
+    border-color: var(--status-ok);
+}
+
+.form-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Сетка поставщиков */
+.suppliers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.supplier-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.supplier-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+/* Footer */
+.site-footer {
+    background-color: #1E293B;
+    color: #CBD5E1;
+    text-align: center;
+    padding: 1.25rem 2rem;
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ: 3 КОНТРОЛЬНЫХ РАЗМЕРА
+   ========================================= */
+
+/* 1. Десктоп: > 1024px (стили по умолчанию) */
+
+/* 2. Планшет: от 768px до 1024px */
+@media (max-width: 1024px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .suppliers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 3. Мобильный: до 767px */
+@media (max-width: 767px) {
+    .site-header {
+        padding: 1rem;
+    }
+
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+    }
+
+    .main-nav a {
+        display: block;
+    }
+
+    .main-content {
+        padding: 0 1rem;
+        margin: 1.25rem auto;
+    }
+
+    .kpi-grid,
+    .form-grid,
+    .suppliers-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Всплывающие уведомления (Toast) */
+.toast-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    z-index: 1000;
+}
+
+.toast {
+    background-color: #1E293B;
+    color: #FFFFFF;
+    padding: 0.85rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-left: 4px solid var(--sibur-accent);
+    animation: slideIn 0.25s ease-out;
+}
+
+.toast.toast-error { border-left-color: var(--status-danger); }
+.toast.toast-success { border-left-color: var(--status-ok); }
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Ошибки валидации формы */
+.error-message {
+    color: var(--status-danger);
+    font-size: 0.78rem;
+    min-height: 1em;
+}
+
+.input-error {
+    border-color: var(--status-danger) !important;
+}
+
+/* Кнопка избранного в карточке поставщика */
+.btn-fav {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.btn-fav.active {
+    background-color: #FEF3C7;
+    border-color: #F59E0B;
+    color: #92400E;
+    font-weight: 600;
+}

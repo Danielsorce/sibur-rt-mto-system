@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поставщики — ИС МТО ПАО «СИБУР-РТ»</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="brand">
+            <span class="brand-title">СИБУР-РТ | ИС МТО</span>
+            <span class="brand-subtitle">Планирование МТО и операционное управление закупками</span>
+        </div>
+        <nav class="main-nav" aria-label="Главное меню">
+            <ul>
+                <li><a href="../index.html">Планирование МТО</a></li>
+                <li><a href="requests.html">Реестр заказов</a></li>
+                <li><a href="create-request.html">Создать заказ</a></li>
+                <li><a href="suppliers.html" class="active">Поставщики</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="page-header">
+        <h1 class="page-title">Реестр аккредитованных поставщиков</h1>
+        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="only-favorites">
+            Только избранные поставщики
+        </label>
+    </div>
+
+    <section id="suppliers-grid" class="suppliers-grid">
+        <p style="color: #64748B;">Загрузка поставщиков из MySQL...</p>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 ПАО «СИБУР-РТ». Курсовой проект: Информационная система автоматизации МТО и управления закупками.</p>
+</footer>
+
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

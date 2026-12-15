@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реестр заказов — ИС МТО ПАО «СИБУР-РТ»</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="brand">
+            <span class="brand-title">СИБУР-РТ | ИС МТО</span>
+            <span class="brand-subtitle">Планирование МТО и операционное управление закупками</span>
+        </div>
+        <nav class="main-nav" aria-label="Главное меню">
+            <ul>
+                <li><a href="../index.html">Планирование МТО</a></li>
+                <li><a href="requests.html" class="active">Реестр заказов</a></li>
+                <li><a href="create-request.html">Создать заказ</a></li>
+                <li><a href="suppliers.html">Поставщики</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="page-header">
+        <h1 class="page-title">Реестр календарных заказов снабжения</h1>
+        <a href="create-request.html" class="btn">+ Создать заказ</a>
+    </div>
+
+    <section class="card" style="margin-bottom: 1.5rem;">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="search-req">Поиск по № заказа или номенклатуре</label>
+                <input type="search" id="search-req" placeholder="Введите номер или название МТР...">
+            </div>
+            <div class="form-group">
+                <label for="supplier-filter">Фильтр по поставщику</label>
+                <select id="supplier-filter">
+                    <option value="all">Все поставщики</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>№ Заказа</th>
+                    <th>Номенклатура МТР</th>
+                    <th>Поставщик</th>
+                    <th>Объем (Q)</th>
+                    <th>Расчетная сумма</th>
+                    <th>График поставки</th>
+                </tr>
+                </thead>
+                <tbody id="orders-tbody">
+                <tr>
+                    <td colspan="6" style="text-align: center; color: #64748B;">Загрузка заказов из MySQL...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 ПАО «СИБУР-РТ». Курсовой проект: Информационная система автоматизации МТО и управления закупками.</p>
+</footer>
+
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

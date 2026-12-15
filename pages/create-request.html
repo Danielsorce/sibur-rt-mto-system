@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новый заказ — ИС МТО ПАО «СИБУР-РТ»</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="brand">
+            <span class="brand-title">СИБУР-РТ | ИС МТО</span>
+            <span class="brand-subtitle">Планирование МТО и операционное управление закупками</span>
+        </div>
+        <nav class="main-nav" aria-label="Главное меню">
+            <ul>
+                <li><a href="../index.html">Планирование МТО</a></li>
+                <li><a href="requests.html">Реестр заказов</a></li>
+                <li><a href="create-request.html" class="active">Создать заказ</a></li>
+                <li><a href="suppliers.html">Поставщики</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="page-header">
+        <h1 class="page-title">Формирование заказа на закупку МТР</h1>
+        <a href="requests.html" class="btn btn-outline">← Вернуться в реестр</a>
+    </div>
+
+    <section class="card">
+        <form id="create-order-form" class="form-grid" novalidate>
+            <div class="form-group">
+                <label for="material_id">Номенклатура МТР *</label>
+                <select id="material_id" name="material_id" required>
+                    <option value="">-- Выберите МТР --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="supplier_id">Поставщик *</label>
+                <select id="supplier_id" name="supplier_id" required>
+                    <option value="">-- Выберите поставщика --</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <span class="form-hint" id="moq-hint">Выберите МТР и поставщика для проверки минимальной партии (MOQ)</span>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="order_quantity">Объем закупки (Q) *</label>
+                <input type="number" id="order_quantity" name="order_quantity" step="0.01" min="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="order_date">Дата отправки заказа *</label>
+                <input type="date" id="order_date" name="order_date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="expected_delivery_date">Ожидаемая дата прибытия *</label>
+                <input type="date" id="expected_delivery_date" name="expected_delivery_date" required>
+            </div>
+
+            <div class="form-group full-width" style="flex-direction: row; gap: 1rem; margin-top: 0.5rem;">
+                <button type="submit" class="btn">Сохранить заказ в БД</button>
+                <button type="reset" class="btn btn-outline">Очистить</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 ПАО «СИБУР-РТ». Курсовой проект: Информационная система автоматизации МТО и управления закупками.</p>
+</footer>
+
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>
