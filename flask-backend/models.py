@@ -72,7 +72,7 @@ class MonteCarloRun(db.Model):
 
 class PredictedOrder(db.Model):
     __tablename__ = 'out_predicted_orders'
-    order_id = db.Column(db.BigInteger, primary_key=True, autoincrement=True)
+    order_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     run_id = db.Column(db.Integer, db.ForeignKey('out_monte_carlo_runs.run_id', ondelete='CASCADE'), nullable=False)
     material_id = db.Column(db.Integer, db.ForeignKey('ref_materials.material_id'), nullable=False)
     supplier_id = db.Column(db.Integer, db.ForeignKey('ref_suppliers.supplier_id'), nullable=False)
