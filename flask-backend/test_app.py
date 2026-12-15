@@ -1,7 +1,12 @@
+import os
+os.environ['DATABASE_URL'] = 'sqlite:///:memory:'
+os.environ['FLASK_SECRET_KEY'] = 'test-secret-key'
+
 import pytest
 from datetime import date, datetime
 from app import app, db
 from models import User, Material, Supplier, MonteCarloRun, PredictedOrder
+from sqlalchemy import text
 
 @pytest.fixture
 def client():
@@ -11,7 +16,15 @@ def client():
     with app.app_context():
         db.drop_all()
         db.create_all()
-
+        db.session.execute(text("""
+            CREATE TABLE IF NOT EXISTS rel_supplier_materials (
+                link_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                supplier_id INTEGER,
+                material_id INTEGER,
+                 base_price REAL,
+                 moq REAL
+            )
+        """))
         # Наполняем тестовую БД справочниками и пользователями
         admin = User(login='admin', full_name='Администратор Тест', role='admin')
         admin.set_password('Admin123!')
