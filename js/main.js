@@ -39,13 +39,14 @@ async function initAuthHeader() {
             if (existingLoginLink) existingLoginLink.remove();
 
             const li = document.createElement('li');
+            li.style.cssText = 'display: flex; align-items: center; gap: 0.65rem; white-space: nowrap;';
             const roleLabel = authState.user.role === 'admin' ? 'Админ' : 'Специалист';
             li.innerHTML = `
-        <span style="color:#E2E8F0;font-size:0.85rem;margin-right:0.5rem;">
-          ${escapeHtml(authState.user.login)} (${roleLabel})
-        </span>
-        <a href="#" id="logout-btn" style="background:rgba(0,0,0,0.25);">Выйти</a>
-      `;
+                <span style="color:#E2E8F0;font-size:0.85rem;margin-right:0.5rem;">
+                    ${escapeHtml(authState.user.login)} (${roleLabel})
+                </span>
+                <a href="#" id="logout-btn" style="background:rgba(0,0,0,0.25);">Выйти</a>
+            `;
             navList.appendChild(li);
 
             document.getElementById('logout-btn').addEventListener('click', async (e) => {

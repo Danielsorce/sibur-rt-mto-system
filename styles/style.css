@@ -49,8 +49,22 @@ body {
 }
 
 .brand {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-logo-img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .brand-title {
@@ -401,4 +415,27 @@ input:valid:not(:placeholder-shown) {
     border-color: #F59E0B;
     color: #92400E;
     font-weight: 600;
+}
+
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: nowrap;
+}
+
+.main-nav a {
+  white-space: nowrap;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.9rem;
+}
+
+/* На экранах меньше 1150px разрешаем перенос меню на вторую строку аккуратно по центру */
+@media (max-width: 1150px) {
+  .header-container {
+    flex-wrap: wrap;
+  }
+  .main-nav ul {
+    flex-wrap: wrap;
+  }
 }
